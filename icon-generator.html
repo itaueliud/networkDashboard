@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial; }
+        .icon { 
+            width: 128px; height: 128px; 
+            background: #667eea; 
+            border-radius: 20px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: white; 
+            font-size: 48px; 
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2>Network Dashboard Extension Icons</h2>
+    <p>Right-click and save these images as icon16.png, icon48.png, and icon128.png</p>
+    
+    <h3>128x128:</h3>
+    <canvas id="icon128" width="128" height="128"></canvas><br><br>
+    
+    <h3>48x48:</h3>
+    <canvas id="icon48" width="48" height="48"></canvas><br><br>
+    
+    <h3>16x16:</h3>
+    <canvas id="icon16" width="16" height="16"></canvas>
+
+    <script>
+        function drawIcon(canvasId, size) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Background
+            ctx.fillStyle = '#667eea';
+            ctx.fillRect(0, 0, size, size);
+            
+            // Network nodes
+            ctx.fillStyle = 'white';
+            
+            // Center node
+            ctx.beginPath();
+            ctx.arc(size/2, size/2, size/8, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Corner nodes
+            const nodeSize = size/16;
+            const positions = [
+                [size/4, size/4],
+                [3*size/4, size/4],
+                [size/4, 3*size/4],
+                [3*size/4, 3*size/4]
+            ];
+            
+            positions.forEach(([x, y]) => {
+                ctx.beginPath();
+                ctx.arc(x, y, nodeSize, 0, 2 * Math.PI);
+                ctx.fill();
+            });
+            
+            // Connections
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = Math.max(1, size/64);
+            ctx.beginPath();
+            
+            positions.forEach(([x, y]) => {
+                ctx.moveTo(size/2, size/2);
+                ctx.lineTo(x, y);
+            });
+            
+            ctx.stroke();
+            
+            // Convert to data URL and create download link
+            const link = document.createElement('a');
+            link.download = canvasId + '.png';
+            link.href = canvas.toDataURL();
+            link.textContent = 'Download ' + canvasId + '.png';
+            document.getElementById(canvasId).after(link);
+            document.getElementById(canvasId).after(document.createElement('br'));
+        }
+        
+        drawIcon('icon128', 128);
+        drawIcon('icon48', 48);
+        drawIcon('icon16', 16);
+    </script>
+</body>
+</html>

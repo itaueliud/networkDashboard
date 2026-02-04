@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Networking Dashboard</title>
+    <link rel="stylesheet" href="popup.css">
+    <!-- D3.js commented out due to Chrome extension security restrictions -->
+    <!-- <script src="https://d3js.org/d3.v7.min.js"></script> -->
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Networking Dashboard</h1>
+        </header>
+        
+        <div class="tabs">
+            <button class="tab-button active" data-tab="osi">OSI Model</button>
+            <button class="tab-button" data-tab="packets">Packet Monitor</button>
+            <button class="tab-button" data-tab="ip-lookup">IP Lookup</button>
+            <button class="tab-button" data-tab="subnet">Subnet Calculator</button>
+            <button class="tab-button" data-tab="tools">Tools</button>
+        </div>
+
+        <div class="tab-content">
+            <!-- OSI Model Tab -->
+            <div id="osi" class="tab-pane active">
+                <h2>OSI Model Visualization</h2>
+                <div id="osi-diagram"></div>
+                <div id="osi-details"></div>
+            </div>
+
+            <!-- Tools Tab -->
+            <div id="tools" class="tab-pane">
+                <h2>Networking Tools</h2>
+
+                <section id="protocol-breakdown-section">
+                    <h3>Protocol Breakdown</h3>
+                    <div id="protocol-breakdown" style="min-height: 120px;"></div>
+                    <canvas id="protocol-pie" width="220" height="220" style="display:block;margin:12px auto;"></canvas>
+                </section>
+
+                <section id="port-scanner-section">
+                    <h3>Port Scanner (Safe Simulation)</h3>
+                    <div class="input-group">
+                        <input type="text" id="ps-domain" placeholder="Enter domain or IP (e.g., example.com)">
+                        <input type="text" id="ps-ports" placeholder="Ports comma-separated (default: 80,443,22,21,53)">
+                        <button id="ps-scan">Scan</button>
+                    </div>
+                    <div id="ps-results" style="margin-top:8px;">
+                        <table>
+                            <thead>
+                                <tr><th>Port</th><th>Protocol</th><th>Status</th><th>Notes</th></tr>
+                            </thead>
+                            <tbody id="ps-results-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="ping-tester-section">
+                    <h3>Latency & Ping Tester</h3>
+                    <div class="input-group">
+                        <input type="text" id="ping-domain" placeholder="Enter domain (e.g., example.com)">
+                        <button id="ping-start">Ping</button>
+                        <button id="ping-stop">Stop</button>
+                    </div>
+                    <div id="ping-stats" style="margin-top:8px;"></div>
+                    <canvas id="ping-chart" width="320" height="120" style="display:block;margin-top:8px;background:#fff;border:1px solid #e2e8f0;border-radius:4px;"></canvas>
+                </section>
+
+                <section id="dns-lookup-section">
+                    <h3>DNS Lookup</h3>
+                    <div class="input-group">
+                        <input type="text" id="dns-domain" placeholder="Enter domain (e.g., example.com)">
+                        <select id="dns-type">
+                            <option value="A">A</option>
+                            <option value="AAAA">AAAA</option>
+                            <option value="MX">MX</option>
+                            <option value="CNAME">CNAME</option>
+                            <option value="TXT">TXT</option>
+                        </select>
+                        <button id="dns-lookup">Lookup</button>
+                    </div>
+                    <div id="dns-results" style="margin-top:8px;"></div>
+                </section>
+            </div>
+            <!-- Packet Monitor Tab -->
+            <div id="packets" class="tab-pane">
+                <h2>Packet Monitor</h2>
+                <div class="controls">
+                    <button id="start-monitoring">Start Monitoring</button>
+                    <button id="stop-monitoring">Stop Monitoring</button>
+                    <button id="clear-packets">Clear</button>
+                </div>
+                <div id="packet-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Source</th>
+                                <th>Destination</th>
+                                <th>Protocol</th>
+                                <th>Size</th>
+                            </tr>
+                        </thead>
+                        <tbody id="packet-list"></tbody>
+                    </table>
+                </div>
+                <div id="packet-chart"></div>
+            </div>
+
+            <!-- IP Lookup Tab -->
+            <div id="ip-lookup" class="tab-pane">
+                <h2>IP Address Lookup</h2>
+                <div class="input-group">
+                    <input type="text" id="ip-input" placeholder="Enter IP address">
+                    <button id="lookup-ip">Lookup</button>
+                </div>
+                <div id="ip-results"></div>
+            </div>
+
+            <!-- Subnet Calculator Tab -->
+            <div id="subnet" class="tab-pane">
+                <h2>Subnet Calculator</h2>
+                <div class="input-group">
+                    <input type="text" id="subnet-ip" placeholder="IP Address (e.g., 192.168.1.0)">
+                    <input type="text" id="subnet-mask" placeholder="Subnet Mask (e.g., 255.255.255.0)">
+                    <button id="calculate-subnet">Calculate</button>
+                </div>
+                <div id="subnet-results"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

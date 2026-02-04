@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Networking Dashboard",
+  "version": "1.0",
+  "description": "OSI model, IP lookup, subnet calculator, and simulated traffic visualization.",
+  "permissions": ["storage", "activeTab", "webRequest"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.svg",
+      "48": "icon48.svg",
+      "128": "icon128.svg"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": ["<all_urls>"],
+  "options_page": "options.html",
+  "icons": {
+    "16": "icon16.svg",
+    "48": "icon48.svg",
+    "128": "icon128.svg"
+  }
+}
